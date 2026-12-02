@@ -1,0 +1,3 @@
+{% extends 'movies/fragments/base.html' %}{% block main-content %}
+<h1>{{reporte.titulo}}</h1><div class="panel"><p><strong>Descripción:</strong> {{reporte.descripcion}}</p><p><strong>Ubicación:</strong> {{reporte.ubicacion}}</p><p><strong>Categoría:</strong> {{reporte.get_categoria_display}}</p><p><strong>Estado:</strong> {{reporte.get_estado_display}}</p><p class="muted">Creado: {{reporte.creado|date:"d/m/Y H:i"}}</p>
+<a class="btn" href="{% url 'reportes:editar' reporte.pk %}">Editar</a> <a class="btn" href="{% url 'reportes:estado' reporte.pk %}">Cambiar estado</a> <a class="btn danger" href="{% url 'reportes:eliminar' reporte.pk %}">Eliminar</a></div><a href="{% url 'reportes:lista' %}">Volver al listado</a>{% endblock %}

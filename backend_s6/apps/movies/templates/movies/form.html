@@ -1,0 +1,2 @@
+{% extends 'movies/fragments/base.html' %}{% block main-content %}
+<h1>{{ accion }}</h1><div class="panel"><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Guardar</button> <a href="{% url 'reportes:lista' %}">Cancelar</a></form></div>{% endblock %}

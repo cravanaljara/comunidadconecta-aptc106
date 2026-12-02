@@ -1,0 +1,7 @@
+{% extends 'movies/fragments/base.html' %}{% block main-content %}
+<h1>Reportes de incidencias</h1><p>Registro de problemas en espacios públicos de la comunidad.</p>
+<a class="btn" href="{% url 'reportes:crear' %}">+ Nuevo reporte</a>
+<div class="panel"><table><thead><tr><th>Título</th><th>Ubicación</th><th>Categoría</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+{% for reporte in reportes %}<tr><td>{{ reporte.titulo }}</td><td>{{ reporte.ubicacion }}</td><td>{{ reporte.get_categoria_display }}</td><td>{{ reporte.get_estado_display }}</td><td><a href="{% url 'reportes:detalle' reporte.pk %}">Ver</a> | <a href="{% url 'reportes:editar' reporte.pk %}">Editar</a></td></tr>
+{% empty %}<tr><td colspan="5">Todavía no existen reportes. Crea el primero.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

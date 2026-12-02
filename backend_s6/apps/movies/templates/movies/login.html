@@ -1,0 +1,2 @@
+{% extends 'movies/fragments/base.html' %}{% block main-content %}
+<h1>Ingresar a ComunidadConecta</h1><div class="panel"><form method="post">{% csrf_token %}{{form.as_p}}<button type="submit">Ingresar</button></form></div><p class="muted">Para la prueba local, crea un usuario con createsuperuser.</p>{% endblock %}
